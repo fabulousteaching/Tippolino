@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-title" content="Tippstatistik">
+<meta name="theme-color" content="#151a24">
+<title>Tippstatistik</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+html { background: #151a24; color: #f1f2ef; font: 17px/1.45 -apple-system, system-ui, sans-serif; }
+body { margin: 0; padding: 32px 22px; }
+main { max-width: 420px; margin: 0 auto; text-align: center; }
+img.logo { width: 120px; height: 120px; display: block; margin: 0 auto 14px; }
+h1 { margin: 0 0 22px; font-size: 26px; }
+ol { text-align: left; margin: 0 0 24px; padding-left: 24px; }
+li { margin: 0 0 10px; }
+b { color: #ffe04a; }
+a.btn { display: inline-block; background: #ffe04a; color: #151a24; font-weight: 700; text-decoration: none; padding: 12px 20px; border-radius: 12px; }
+p { margin: 0 0 18px; }
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="logo.svg" alt="" width="120" height="120">
+<h1>Tippstatistik</h1>
+<div id="setup" hidden>
+<p>So kommt dieses Symbol auf deinen Home-Bildschirm:</p>
+<ol>
+<li>Diese Seite in <b>Safari</b> öffnen.</li>
+<li>Auf <b>Teilen</b> tippen (Quadrat mit Pfeil nach oben).</li>
+<li><b>Zum Home-Bildschirm</b> wählen.</li>
+<li>Falls ein Schalter <b>Als Web-App öffnen</b> erscheint: ausschalten.</li>
+<li>Auf <b>Hinzufügen</b> tippen.</li>
+</ol>
+</div>
+<p id="go" hidden>Tippstatistik wird geöffnet …</p>
+<a class="btn" id="open" href="https://claude.ai/artifact/NU44K4fkCS15mRuN7kHUe8">Tippstatistik öffnen</a>
+</main>
+<script>
+/* Das Symbol auf dem Home-Bildschirm merkt sich die Adresse mit ?app=1 und springt damit direkt zur Tippstatistik.
+   Ohne diese Marke (erster Besuch) zeigt die Seite die Anleitung. */
+(function () {
+  var target = 'https://claude.ai/artifact/NU44K4fkCS15mRuN7kHUe8';
+  if (/[?&]app=1/.test(location.search)) {
+    document.getElementById('go').hidden = false;
+    location.replace(target);
+  } else {
+    document.getElementById('setup').hidden = false;
+    try { history.replaceState(null, '', '?app=1'); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
