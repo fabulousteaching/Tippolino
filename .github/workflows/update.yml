@@ -1,0 +1,81 @@
+# Holt frische Spieldaten und liefert die Seite neu aus.
+# Die fertige Seite (Programm + Daten) landet als einzelner Stand auf dem Zweig gh-pages; von dort zeigt GitHub Pages sie an.
+# Auf main liegt nur das Programm, die Daten werden bei jedem Lauf neu geholt.
+name: Tippolino aktualisieren
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Zeiten in UTC: frühmorgens (05:23 bzw. 06:23 Schweizer Zeit) und ab Mittag alle zwei Stunden
+    - cron: '23 4,12,14,16,18,20,22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tippolino-seite
+  cancel-in-progress: false
+
+jobs:
+  seite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # GitHub schaltet Zeitpläne ab, wenn sich in einem Repository 60 Tage nichts tut: einmal im Monat ein kleiner Eintrag auf main.
+      - name: Lebenszeichen
+        run: |
+          monat="$(date -u +%Y-%m)"
+          if [ "$(cat .github/lebenszeichen 2>/dev/null)" != "$monat" ]; then
+            echo "$monat" > .github/lebenszeichen
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/lebenszeichen
+            git commit -q -m "Lebenszeichen $monat"
+            git push -q origin HEAD:main || echo "Lebenszeichen nicht gespeichert"
+          fi
+
+      # Der letzte Datenstand liegt auf gh-pages: die Schweizer Liga übernimmt daraus, was sich nicht mehr ändert.
+      - name: Letzten Datenstand holen
+        run: |
+          mkdir -p data logos
+          if git fetch -q --depth=1 origin gh-pages; then
+            for ordner in data logos; do
+              git archive FETCH_HEAD "$ordner" 2>/dev/null | tar -x 2>/dev/null || true
+            done
+          fi
+          ls data | wc -l
+
+      - name: Daten aktualisieren
+        continue-on-error: true
+        env:
+          SWISS_BUDGET_S: '600'
+        run: node tools/update-data.mjs data
+
+      - name: Wappenliste nachführen
+        continue-on-error: true
+        env:
+          INDEX_ONLY: '1'
+        run: node tools/update-logos.mjs data logos
+
+      - name: Seite ausliefern
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s data/index.json
+          rm -rf _site && mkdir _site
+          cp -r index.html app.js styles.css stats.js manifest.webmanifest logo.svg apple-touch-icon.png icons data logos .nojekyll _site/
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Tippolino, Daten vom $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
