@@ -7,8 +7,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Zeiten in UTC: frühmorgens (05:23 bzw. 06:23 Schweizer Zeit) und ab Mittag alle zwei Stunden
-    - cron: '23 4,12,14,16,18,20,22 * * *'
+    # Jede Stunde, 23 Minuten nach der vollen Stunde. GitHub startet geplante Läufe oft mit Stunden Verspätung
+    # und lässt einzelne aus: mit dem stündlichen Plan kommen trotzdem genug durch.
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:

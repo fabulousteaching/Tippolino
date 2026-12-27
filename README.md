@@ -15,7 +15,7 @@ Die Seite läuft über GitHub Pages: <https://fabulousteaching.github.io/Tippoli
 
 ## Woher die Daten kommen
 
-- **Spielpläne, Resultate, Tabellen, Torschützen, Karten:** ESPN für 14 Ligen, TheSportsDB für die Schweizer Super League. Ein Ablauf auf GitHub (`.github/workflows/update.yml`) holt sie frühmorgens und ab Mittag alle zwei Stunden und liefert die Seite neu aus.
+- **Spielpläne, Resultate, Tabellen, Torschützen, Karten:** ESPN für 14 Ligen, TheSportsDB für die Schweizer Super League. Ein Ablauf auf GitHub (`.github/workflows/update.yml`) holt sie nach Plan jede Stunde und liefert die Seite neu aus. GitHub startet geplante Läufe oft verspätet und lässt einzelne aus; in der Praxis sind es mehrere pro Tag.
 - **Live-Resultate:** Die Seite fragt, solange sie offen ist, alle 30 Sekunden direkt bei ESPN nach. Für die Schweizer Super League gibt es keine Live-Quelle; ihre Resultate kommen mit dem nächsten Ablauf.
 - **Vereinswappen:** werden direkt vom Bildserver von ESPN geladen und liegen nicht in diesem Repository.
 
