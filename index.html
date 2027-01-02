@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tippolino</title>
+<meta name="description" content="Persönliche Fussball-Statistik zum Tippen, mit Live-Resultaten.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Tippolino">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f1f2ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://site.api.espn.com" crossorigin>
+<link rel="preconnect" href="https://a.espncdn.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app" data-view="list">
+
+  <header class="masthead">
+    <h1 class="brand"><img class="logo" src="logo.svg" alt="" width="32" height="32">Tippolino</h1>
+    <p class="fresh" id="fresh">Daten werden geladen …</p>
+  </header>
+
+  <div class="cols">
+
+    <section class="col-list" id="listCol" aria-label="Spielplan">
+      <div class="datebar">
+        <div class="seg" role="group" aria-label="Zeitraum">
+          <button type="button" id="modeDay" data-act="mode" data-mode="day">Tag</button>
+          <button type="button" id="modeWeekend" data-act="mode" data-mode="weekend">Wochenende</button>
+        </div>
+        <button type="button" class="todaybtn" id="todayBtn" data-act="today">Heute</button>
+        <div class="stepper">
+          <button type="button" class="step" id="prevBtn" data-act="step" data-dir="-1" aria-label="Zurück">&#8249;</button>
+          <div class="range" id="rangeLabel" aria-live="polite"></div>
+          <button type="button" class="step" id="nextBtn" data-act="step" data-dir="1" aria-label="Weiter">&#8250;</button>
+        </div>
+      </div>
+
+      <div class="days" id="days" role="group" aria-label="Tag wählen"></div>
+
+      <div class="leaguebar" id="leagueBar" role="group" aria-label="Liga wählen"></div>
+      <div class="countrypanel" id="countryPanel" hidden></div>
+
+      <div class="listtabs seg" id="listTabs" role="group" aria-label="Ansicht" hidden>
+        <button type="button" data-act="listtab" data-tab="matches">Spiele</button>
+        <button type="button" data-act="listtab" data-tab="table">Tabelle</button>
+      </div>
+
+      <div class="matchlist" id="matchList">
+        <p class="empty">Spielplan wird geladen …</p>
+      </div>
+    </section>
+
+    <section class="col-detail" id="detailCol" aria-label="Spiel-Dossier">
+      <div class="detail" id="detail">
+        <p class="empty">Wähle links ein Spiel aus.</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="tip" id="tip" role="status" hidden></div>
+
+<script src="stats.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
